@@ -1,0 +1,25 @@
+[project]
+name = "virtualmpc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.7",
+    "numpy>=2.3.5",
+    "torch",
+    "tqdm>=4.67.1",
+]
+
+[tool.uv]
+# PyTorch公式のインデックス（ダウンロード元）を登録
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+# 以下のパッケージは PyPI ではなく、上で定義した "pytorch" から取得すると明記
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
